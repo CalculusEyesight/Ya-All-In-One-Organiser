@@ -9,13 +9,16 @@ import xv2.bsa.BsaFile;
 import xv2.cat.CatFile;
 import xv2.emb.EmbFile;
 
-public abstract class Xv2File extends File {
+public abstract class Xv2File {
+    private final String fileName;
+
     public Xv2File(File file) {
-        super(file.getName());
+        this.fileName = file.getName();
     }
 
     public abstract void loadFile(File file, Tab tab);
     public abstract void saveFile(File selectedDirectory, Tab tab);
+
     public static Xv2File getXv2File(File file) {
         return switch (getFileExtension(file.getName())) {
             case "agd" -> new AgdFile(file);
@@ -30,11 +33,11 @@ public abstract class Xv2File extends File {
     }
 
     public String getFileName() {
-        return this.getName();
+        return this.fileName;
     }
 
     public boolean isXv2File() {
-        return switch (getFileExtension(this.getName())) {
+        return switch (getFileExtension(getFileName())) {
             case "agd", "aur", "bcm", "bdm", "bsa", "cat", "emb" -> true;
             default -> false;
         };
