@@ -7,7 +7,10 @@ public interface VBoxFactory {
    VBox createVBox();
 
    default VBox createVBox(int spacing, Insets insets, Node node) {
-      return new VBox(node);
+      VBox vBox = new VBox(spacing, node);
+      vBox.setPadding(insets);
+
+      return vBox;
    } 
 
    default VBox createVBox(int spacing, Insets insets) {

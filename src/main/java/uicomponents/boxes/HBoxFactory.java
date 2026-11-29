@@ -1,4 +1,5 @@
 package uicomponents.boxes;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
@@ -19,6 +20,14 @@ public interface HBoxFactory {
     default HBox createHBox(int spacing, Pos pos, Label label, Node node) {
         HBox hBox = new HBox(spacing, label, node);
         hBox.setAlignment(pos);
+
+        return hBox;
+    }
+
+    default HBox createHBox(int spacing, Pos pos, Insets insets, Label label, Node node) {
+        HBox hBox = new HBox(spacing, label, node);
+        hBox.setAlignment(pos);
+        hBox.setPadding(insets);
 
         return hBox;
     }
