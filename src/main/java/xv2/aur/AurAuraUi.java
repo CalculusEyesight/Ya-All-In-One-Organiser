@@ -3,6 +3,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.ListView;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
@@ -47,6 +48,7 @@ public class AurAuraUi extends AurCharaUi implements SplitPaneFactory, ContextMe
        SplitPane splitPane = new SplitPane(this.hBox, super.createVBox());
        splitPane.setDividerPositions(0.43);
        splitPane.getStyleClass().add("vbox");
+       this.vBox.setDisable(true);
 
        return splitPane;
     }
@@ -58,6 +60,10 @@ public class AurAuraUi extends AurCharaUi implements SplitPaneFactory, ContextMe
         listView.setContextMenu(getDefaultContextMenu());
         listView.getSelectionModel().selectedItemProperty().addListener((obs, oldValue, newValue) -> {
             if (newValue == null) return;
+
+            if (oldValue == null) {
+                this.vBox.setDisable(false);
+            }
 
             currentEntry = newValue;
             currentIndex = listView.getItems().indexOf(currentEntry);
@@ -141,7 +147,10 @@ public class AurAuraUi extends AurCharaUi implements SplitPaneFactory, ContextMe
 
     @Override
     public void copy() {
-        listView.getContextMenu().getItems().get(1).setDisable(false);
+        MenuItem paste = listView.getContextMenu().getItems().get(1);
+        if(paste.isDisable()) {
+            paste.setDisable(false);
+        }
         container = new AurAura(currentEntry);
     }
 

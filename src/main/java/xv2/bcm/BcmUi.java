@@ -44,6 +44,10 @@ public class BcmUi implements SplitPaneFactory, ContextMenuFactory, VBoxFactory,
         treeView.getSelectionModel().selectedItemProperty().addListener((obs, oldValue, newValue) -> {
             if (newValue == null) return;
 
+            if (oldValue == null) {
+                tabPane.setDisable(false);
+            }
+
             currentEntry = newValue;
             inputs.setBcmEntry(currentEntry.getValue());
             activator.setBcmEntry(currentEntry.getValue());
@@ -89,6 +93,7 @@ public class BcmUi implements SplitPaneFactory, ContextMenuFactory, VBoxFactory,
         SplitPane splitPane = new SplitPane(treeView, tabPane);
         splitPane.setDividerPositions(0.245);
         splitPane.getStyleClass().add("vbox"); 
+        tabPane.setDisable(true);
 
         return splitPane;
     }
@@ -108,7 +113,10 @@ public class BcmUi implements SplitPaneFactory, ContextMenuFactory, VBoxFactory,
 
     @Override
     public void copy() {
-        treeView.getContextMenu().getItems().get(2).setDisable(false);
+        MenuItem paste = treeView.getContextMenu().getItems().get(2);
+        if (paste.isDisable()) {
+            paste.setDisable(false);
+        }
         container = new Bcm(currentEntry.getValue());
     }
 

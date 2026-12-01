@@ -40,8 +40,11 @@ public class CatUi implements ContextMenuFactory, LabelFactory, VBoxFactory, HBo
         createHBox(0, Pos.CENTER_LEFT, createLabel("I22", 120), this.i22TF)
     };
 
+    private VBox vBox = createVBox();
+
     public HBox createHBox() {
-        return createHBox(10, new Node[]{listView, createVBox()});
+        this.vBox.setDisable(true);
+        return createHBox(10, new Node[]{listView, this.vBox});
     }
 
     private ListView<Cat> createListView() {
@@ -51,6 +54,10 @@ public class CatUi implements ContextMenuFactory, LabelFactory, VBoxFactory, HBo
         listView.setContextMenu(getDefaultContextMenu());
         listView.getSelectionModel().selectedItemProperty().addListener((obs, oldValue, newValue) -> {
             if (newValue == null) return;
+
+            if (oldValue == null) {
+                this.vBox.setDisable(false);
+            }
 
             currentEntry = newValue;
             currentIndex = listView.getItems().indexOf(currentEntry);

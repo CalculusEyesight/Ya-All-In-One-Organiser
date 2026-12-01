@@ -1,5 +1,6 @@
 package xv2.bdm;
 import javafx.scene.control.ListView;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
 import javafx.scene.layout.HBox;
@@ -35,6 +36,7 @@ public class BdmUi implements ContextMenuFactory, HBoxFactory  {
     public HBox createHBox() {
         HBox hBox = new HBox(listView, tabPane);
         HBox.setHgrow(tabPane, Priority.ALWAYS);
+        tabPane.setDisable(true);
         return hBox;
     }
 
@@ -45,6 +47,10 @@ public class BdmUi implements ContextMenuFactory, HBoxFactory  {
         listView.setContextMenu(getDefaultContextMenu());
         listView.getSelectionModel().selectedItemProperty().addListener((obs, oldValue, newValue) -> {
             if (newValue == null) return;
+
+            if (oldValue == null) {
+                tabPane.setDisable(false);
+            }
 
             currentEntry = newValue;
             currentIndex = listView.getItems().indexOf(currentEntry);
@@ -125,7 +131,10 @@ public class BdmUi implements ContextMenuFactory, HBoxFactory  {
 
     @Override
     public void copy() {
-        listView.getContextMenu().getItems().get(1).setDisable(false);
+        MenuItem paste = listView.getContextMenu().getItems().get(1);
+        if (paste.isDisable()) {
+            paste.setDisable(false);
+        }
         container = new Bdm(currentEntry);
     }
 
