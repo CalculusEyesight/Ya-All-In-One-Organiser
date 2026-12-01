@@ -161,7 +161,7 @@ public class EmbUi implements ContextMenuFactory, VBoxFactory, ToolBarFactory, H
     @Override
     public void copy() {
         FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("Open Resource File");
+        fileChooser.setTitle("Choose Image File");
         fileChooser.getExtensionFilters().addAll(new ExtensionFilter("Image Files", "*.dds"));
         fileChooser.setInitialFileName(currentEntry.getName());
         File selectedFile = fileChooser.showSaveDialog(null);
@@ -182,7 +182,7 @@ public class EmbUi implements ContextMenuFactory, VBoxFactory, ToolBarFactory, H
     @Override
     public void paste() {
         FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("Open Resource File");
+        fileChooser.setTitle("Choose Image File");
         fileChooser.getExtensionFilters().addAll(new ExtensionFilter("Image Files", "*.dds"));
         File selectedFile = fileChooser.showOpenDialog(null);
         if (selectedFile != null) {
@@ -204,7 +204,7 @@ public class EmbUi implements ContextMenuFactory, VBoxFactory, ToolBarFactory, H
     @Override
     public void append() {
         FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("Open Resource File");
+        fileChooser.setTitle("Choose Image File");
         fileChooser.getExtensionFilters().addAll(new ExtensionFilter("Image Files", "*.dds"));
         File selectedFile = fileChooser.showOpenDialog(null);
         if (selectedFile != null) {
@@ -220,7 +220,7 @@ public class EmbUi implements ContextMenuFactory, VBoxFactory, ToolBarFactory, H
     @Override
     public void insert() {
         FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("Open Resource File");
+        fileChooser.setTitle("Choose Image File");
         fileChooser.getExtensionFilters().addAll(new ExtensionFilter("Image Files", "*.dds"));
         File selectedFile = fileChooser.showOpenDialog(null);
         if (selectedFile != null) {
