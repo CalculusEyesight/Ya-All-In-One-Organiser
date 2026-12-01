@@ -58,14 +58,14 @@ public class Sound implements VBoxFactory, HBoxFactory, LabelFactory, RadioButto
     }
 
     private Toggle acbToggleSelection() {
-        switch (bdmSubEntry.getAcbType()) {
-            case 0 -> {return acbTypeTG.getToggles().get(0);}
-            case 2 -> {return acbTypeTG.getToggles().get(1);}
-            case 3 -> {return acbTypeTG.getToggles().get(2);}
-            case 10 -> {return acbTypeTG.getToggles().get(3);}
-            case 11 -> {return acbTypeTG.getToggles().get(4);}
-            default -> {return acbTypeTG.getToggles().get(0); }
-        }
+        return switch (bdmSubEntry.getAcbType()) {
+            case 0 -> acbTypeTG.getToggles().get(0);
+            case 2 -> acbTypeTG.getToggles().get(1);
+            case 3 -> acbTypeTG.getToggles().get(2);
+            case 10 -> acbTypeTG.getToggles().get(3);
+            case 11 -> acbTypeTG.getToggles().get(4);
+            default -> acbTypeTG.getToggles().get(0); 
+        };
     }
 
     public void setBdmEntry(BdmSubEntry bdmSubEntry) {

@@ -196,48 +196,48 @@ public class Effects implements RadioButtonFactory, HBoxFactory, VBoxFactory, La
     }
 
     private Toggle effect1EepkTypeToggleSelection() {
-        switch (bdmSubEntry.getEffect1EepkType()) {
-            case 0 -> {return effect1EepkTypeTG.getToggles().get(0);}
-            case 1 -> {return effect1EepkTypeTG.getToggles().get(1);}
-            case 2 -> {return effect1EepkTypeTG.getToggles().get(2);}
-            case 3 -> {return effect1EepkTypeTG.getToggles().get(3);}
-            case 5 -> {return effect1EepkTypeTG.getToggles().get(4);}
-            case 6 -> {return effect1EepkTypeTG.getToggles().get(5);}
-            case 7 -> {return effect1EepkTypeTG.getToggles().get(6);}
-            case 9 -> {return effect1EepkTypeTG.getToggles().get(7);}
-            case 11 -> {return effect1EepkTypeTG.getToggles().get(8);}
-            default -> {return effect1EepkTypeTG.getToggles().get(0); }
-        }
+        return switch (bdmSubEntry.getEffect1EepkType()) {
+            case 0 -> effect3EepkTypeTG.getToggles().get(0);
+            case 1 -> effect3EepkTypeTG.getToggles().get(1);
+            case 2 -> effect3EepkTypeTG.getToggles().get(2);
+            case 3 -> effect3EepkTypeTG.getToggles().get(3);
+            case 5 -> effect3EepkTypeTG.getToggles().get(4);
+            case 6 -> effect3EepkTypeTG.getToggles().get(5);
+            case 7 -> effect3EepkTypeTG.getToggles().get(6);
+            case 9 -> effect3EepkTypeTG.getToggles().get(7);
+            case 11 -> effect3EepkTypeTG.getToggles().get(8);
+            default -> effect3EepkTypeTG.getToggles().get(0);
+        };
     }
 
     private Toggle effect2EepkTypeToggleSelection() {
-        switch (bdmSubEntry.getEffect2EepkType()) {
-            case 0 -> {return effect2EepkTypeTG.getToggles().get(0);}
-            case 1 -> {return effect2EepkTypeTG.getToggles().get(1);}
-            case 2 -> {return effect2EepkTypeTG.getToggles().get(2);}
-            case 3 -> {return effect2EepkTypeTG.getToggles().get(3);}
-            case 5 -> {return effect2EepkTypeTG.getToggles().get(4);}
-            case 6 -> {return effect2EepkTypeTG.getToggles().get(5);}
-            case 7 -> {return effect2EepkTypeTG.getToggles().get(6);}
-            case 9 -> {return effect2EepkTypeTG.getToggles().get(7);}
-            case 11 -> {return effect2EepkTypeTG.getToggles().get(8);}
-            default -> {return effect2EepkTypeTG.getToggles().get(0); }
-        }
+        return switch (bdmSubEntry.getEffect2EepkType()) {
+            case 0 -> effect3EepkTypeTG.getToggles().get(0);
+            case 1 -> effect3EepkTypeTG.getToggles().get(1);
+            case 2 -> effect3EepkTypeTG.getToggles().get(2);
+            case 3 -> effect3EepkTypeTG.getToggles().get(3);
+            case 5 -> effect3EepkTypeTG.getToggles().get(4);
+            case 6 -> effect3EepkTypeTG.getToggles().get(5);
+            case 7 -> effect3EepkTypeTG.getToggles().get(6);
+            case 9 -> effect3EepkTypeTG.getToggles().get(7);
+            case 11 -> effect3EepkTypeTG.getToggles().get(8);
+            default -> effect3EepkTypeTG.getToggles().get(0);
+        };
     }
 
     private Toggle effect3EepkTypeToggleSelection() {
-        switch (bdmSubEntry.getEffect3EepkType()) {
-            case 0 -> {return effect3EepkTypeTG.getToggles().get(0);}
-            case 1 -> {return effect3EepkTypeTG.getToggles().get(1);}
-            case 2 -> {return effect3EepkTypeTG.getToggles().get(2);}
-            case 3 -> {return effect3EepkTypeTG.getToggles().get(3);}
-            case 5 -> {return effect3EepkTypeTG.getToggles().get(4);}
-            case 6 -> {return effect3EepkTypeTG.getToggles().get(5);}
-            case 7 -> {return effect3EepkTypeTG.getToggles().get(6);}
-            case 9 -> {return effect3EepkTypeTG.getToggles().get(7);}
-            case 11 -> {return effect3EepkTypeTG.getToggles().get(8);}
-            default -> {return effect3EepkTypeTG.getToggles().get(0); }
-        }
+        return switch (bdmSubEntry.getEffect3EepkType()) {
+            case 0 -> effect3EepkTypeTG.getToggles().get(0);
+            case 1 -> effect3EepkTypeTG.getToggles().get(1);
+            case 2 -> effect3EepkTypeTG.getToggles().get(2);
+            case 3 -> effect3EepkTypeTG.getToggles().get(3);
+            case 5 -> effect3EepkTypeTG.getToggles().get(4);
+            case 6 -> effect3EepkTypeTG.getToggles().get(5);
+            case 7 -> effect3EepkTypeTG.getToggles().get(6);
+            case 9 -> effect3EepkTypeTG.getToggles().get(7);
+            case 11 -> effect3EepkTypeTG.getToggles().get(8);
+            default -> effect3EepkTypeTG.getToggles().get(0);
+        };
     }
 
     @Override
