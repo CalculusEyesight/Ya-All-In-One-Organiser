@@ -25,8 +25,7 @@ public class BcmParser {
             int entryStartOffset = 16 + (i * 112);
 
             if (i == 0) {
-                bcm = new Bcm();
-                bcm.setEntry(i);
+                bcm = new Bcm(i);
                 bcmUi.treeView.setRoot(new TreeItem<>(bcm));
                 childItem = bcmUi.treeView.getRoot();
             }
@@ -67,8 +66,7 @@ public class BcmParser {
             int siblingPointer = integerParser.parseInt32(entryStartOffset + 48);
 
             if (siblingPointer != 0) {
-                bcm = new Bcm();
-                bcm.setEntry((siblingPointer - 16) / 112);
+                bcm = new Bcm((siblingPointer - 16) / 112);
                 childItem.getParent().getChildren().add(new TreeItem<>(bcm));
                 siblingItem = childItem.nextSibling();
             } 
@@ -76,8 +74,7 @@ public class BcmParser {
             int childPointer = integerParser.parseInt32(entryStartOffset + 52);
 
             if (childPointer != 0) {
-                bcm = new Bcm();
-                bcm.setEntry((childPointer - 16) / 112);
+                bcm = new Bcm((childPointer - 16) / 112);
                 childItem.getChildren().add(new TreeItem<>(bcm));
                 childItem = childItem.getChildren().get(0);
             } else if (siblingPointer != 0) {

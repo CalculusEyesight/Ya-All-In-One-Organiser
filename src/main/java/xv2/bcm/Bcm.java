@@ -34,8 +34,14 @@ public class Bcm {
     private long i104;
     private long characterCondition;
     private int entry;
+    private String text = "";
     
     public Bcm() {}
+
+    public Bcm(int entry) {
+        this.entry = entry;
+    }
+
     public Bcm(Bcm other) {
         this.skillConditions = other.skillConditions;
         this.directionalInputs = other.directionalInputs;
@@ -70,6 +76,7 @@ public class Bcm {
         this.i104 = other.i104;
         this.characterCondition = other.characterCondition;
         this.entry = other.entry;
+        this.text = other.text;
     }
 
     public long getSkillConditions() {
@@ -336,8 +343,16 @@ public class Bcm {
         this.entry = entry;
     }
 
+    public String getText() {
+        return text;
+    }
+
+    public void setText(String text) {
+        this.text = text;
+    }
+
     @Override
     public String toString() {
-        return "Entry " + getEntry();
+        return "Entry " + getEntry() + getText();
     }
 }

@@ -1,11 +1,16 @@
 package xv2.bcm;
 import java.util.concurrent.atomic.AtomicInteger;
 
+import javafx.scene.Node;
+import javafx.scene.control.ContextMenu;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
+import javafx.scene.control.TextInputDialog;
 import javafx.scene.control.TreeItem;
 import javafx.scene.control.TreeView;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.VBox;
 import uicomponents.boxes.HBoxFactory;
 import uicomponents.boxes.VBoxFactory;
@@ -67,6 +72,19 @@ public class BcmUi implements SplitPaneFactory, ContextMenuFactory, VBoxFactory,
     }
 
     @Override
+    public void keysListener(Node node) {
+        node.setOnKeyPressed(e -> {
+            if (e.isShortcutDown() && e.getCode() == KeyCode.C) {copy(); e.consume();}
+            else if (e.isShortcutDown() && e.getCode() == KeyCode.V) {paste(); e.consume();}
+            else if (e.getCode() == KeyCode.DELETE) {delete(); e.consume();}
+            else if (e.isShortcutDown() && e.getCode() == KeyCode.A) {append(); e.consume();}
+            else if (e.isShortcutDown() && e.getCode() == KeyCode.I) {insert(); e.consume();}
+            else if (e.isShortcutDown() && e.getCode() == KeyCode.Q) {addComment(); e.consume();}
+            else if (e.isShortcutDown() && e.getCode() == KeyCode.N) {addNewChild(); e.consume();}
+        });
+    }
+
+    @Override
     public SplitPane createSplitPane() {
         SplitPane splitPane = new SplitPane(treeView, tabPane);
         splitPane.setDividerPositions(0.245);
@@ -76,13 +94,28 @@ public class BcmUi implements SplitPaneFactory, ContextMenuFactory, VBoxFactory,
     }
 
     @Override
+    public ContextMenu getDefaultContextMenu() {
+        ContextMenu contextMenu = ContextMenuFactory.super.getDefaultContextMenu();
+        MenuItem addCommnet = new MenuItem("Add Comment Ctrl+Q");
+        MenuItem addNewChild = new MenuItem("Add New Child Ctrl+N");
+        addCommnet.setOnAction(e -> addComment());
+        addNewChild.setOnAction(e -> addNewChild());
+        contextMenu.getItems().add(0, addCommnet);
+        contextMenu.getItems().add(addNewChild);
+        
+        return contextMenu;
+    }
+
+    @Override
     public void copy() {
-        treeView.getContextMenu().getItems().get(1).setDisable(false);
+        treeView.getContextMenu().getItems().get(2).setDisable(false);
         container = new Bcm(currentEntry.getValue());
     }
 
     @Override
     public void paste() {
+        if (treeView.getContextMenu().getItems().get(2).isDisable()) return;
+
         container.setEntry(currentEntry.getValue().getEntry());
         currentEntry.setValue(new Bcm(container));
 
@@ -127,6 +160,29 @@ public class BcmUi implements SplitPaneFactory, ContextMenuFactory, VBoxFactory,
             AtomicInteger index = new AtomicInteger(0);
             renameTreeItems(treeView.getRoot(), index);
         }
+    }
+
+    public void addComment() {
+        if (currentEntry == null) return;
+
+        TextInputDialog textInputDialog = new TextInputDialog();
+        textInputDialog.setTitle("Comment");
+        textInputDialog.getDialogPane().setContentText("New Comment: ");
+
+        textInputDialog.showAndWait().ifPresent(updatedText -> {
+            currentEntry.getValue().setText(currentEntry.getValue().getText() + " - " + updatedText);
+        });
+
+        treeView.refresh();
+    }
+
+    public void addNewChild() {
+        TreeItem<Bcm> newChild = new TreeItem<>(new Bcm());
+        currentEntry.getChildren().add(newChild);
+        currentEntry.setExpanded(true);
+
+        AtomicInteger index = new AtomicInteger(0);
+        renameTreeItems(treeView.getRoot(), index);
     }
 
     @Override
