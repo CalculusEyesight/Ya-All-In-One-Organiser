@@ -23,6 +23,8 @@ public class Animation implements VBoxFactory, HBoxFactory, LabelFactory {
         createHBox(0, Pos.CENTER_LEFT, createLabel("Victim Animation Speed", 160), victimAnimationSpeedSP),
     };
 
+    private VBox vBox = createVBox(30, new Insets(20, 0, 0, 8), hBoxs);
+
     private Spinner<Double> createUserAnimationSpeedSP() {
         Spinner<Double> spinner = new Spinner<>(-Float.MAX_VALUE, Float.MAX_VALUE, 0);
         spinner.setEditable(true);
@@ -75,8 +77,7 @@ public class Animation implements VBoxFactory, HBoxFactory, LabelFactory {
         victimAnimationSpeedSP.getValueFactory().setValue((double) bdmSubEntry.getVictimAnimationSpeed());
     }
 
-    @Override
-    public VBox createVBox() {
-        return createVBox(30, new Insets(20, 0, 0, 8), hBoxs);
+    public VBox getVBox() {
+        return this.vBox;
     }
 }

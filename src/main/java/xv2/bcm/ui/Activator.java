@@ -142,6 +142,8 @@ public class Activator implements HBoxFactory, LabelFactory, VBoxFactory, RadioB
         createHBox(0, Pos.CENTER_LEFT, createLabel("Activator State", 120), createHBox(5, Pos.CENTER_LEFT, activatorState, false))
     };
 
+    private VBox vBox = createVBox(35, new Insets(20, 0, 20, 8), hBoxs);
+
     public void setBcmEntry(Bcm bcm) {
         this.bcm = bcm;
         updateItems();
@@ -315,13 +317,8 @@ public class Activator implements HBoxFactory, LabelFactory, VBoxFactory, RadioB
             primaryConditionsGroup8[i].setSelected((bcm.getPrimaryActivatorConditions() & (268435456L << i)) != 0);
         }
     }
-    
-    @Override
-    public VBox createVBox() {
-        return createVBox(35, new Insets(20, 0, 20, 8), hBoxs);
-    }
 
     public ScrollPane createScrollPane() {
-        return new ScrollPane(createVBox());
+        return new ScrollPane(this.vBox);
     }
 }

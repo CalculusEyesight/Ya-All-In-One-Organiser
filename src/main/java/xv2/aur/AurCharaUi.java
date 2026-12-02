@@ -95,7 +95,6 @@ public class AurCharaUi implements LabelFactory, VBoxFactory, HBoxFactory, ToolB
         return new ToolBar(insertEntry(), removeEntry());
     }
 
-    @Override
     public VBox createVBox() {
         ScrollPane scrollPane = new ScrollPane(this.vBox);
         

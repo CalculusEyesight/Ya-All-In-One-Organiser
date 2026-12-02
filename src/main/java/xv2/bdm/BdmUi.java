@@ -7,6 +7,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import uicomponents.boxes.HBoxFactory;
 import uicomponents.menus.ContextMenuFactory;
+import uicomponents.panes.TabPaneFactory;
 import xv2.bdm.ui.Animation;
 import xv2.bdm.ui.Camera;
 import xv2.bdm.ui.Effects;
@@ -16,7 +17,7 @@ import xv2.bdm.ui.Pushback;
 import xv2.bdm.ui.Sound;
 import xv2.bdm.ui.Unknown;
 
-public class BdmUi implements ContextMenuFactory, HBoxFactory  {
+public class BdmUi implements ContextMenuFactory, HBoxFactory, TabPaneFactory  {
     public ListView<Bdm> listView = createListView();
     private Bdm currentEntry;
     private Bdm container;
@@ -61,27 +62,16 @@ public class BdmUi implements ContextMenuFactory, HBoxFactory  {
     }
 
     public TabPane createTabPane() {
-        Tab defaultTab = new Tab("0: Default");
-        Tab counterHitFrontTab = new Tab("1: Counter Hit (Front)");
-        Tab primaryKnockbackTab = new Tab("2: Primary Knockback");
-        Tab backTab = new Tab("3: Back");
-        Tab groundImpactTab = new Tab("4: Ground Impact");
-        Tab guardingTab = new Tab("5: Guarding");
-        Tab stumbleTab = new Tab("6: Stumble");
-        Tab counterHitBackTab = new Tab("7: Counter Hit (Back)");
-        Tab floatingKnockbackTab = new Tab("8: Floating Knockback");
-        Tab lyingOnGroundTab = new Tab("9: Lying On Ground");
-
-        defaultTab.setClosable(false);
-        counterHitFrontTab.setClosable(false);
-        primaryKnockbackTab.setClosable(false);
-        backTab.setClosable(false);
-        groundImpactTab.setClosable(false);
-        guardingTab.setClosable(false);
-        stumbleTab.setClosable(false);
-        counterHitBackTab.setClosable(false);
-        floatingKnockbackTab.setClosable(false);
-        lyingOnGroundTab.setClosable(false);
+        Tab defaultTab = createTab("0: Default", false);
+        Tab counterHitFrontTab = createTab("1: Counter Hit (Front)", false);
+        Tab primaryKnockbackTab = createTab("2: Primary Knockback", false);
+        Tab backTab = createTab("3: Back", false);
+        Tab groundImpactTab = createTab("4: Ground Impact",false);
+        Tab guardingTab = createTab("5: Guarding", false);
+        Tab stumbleTab = createTab("6: Stumble", false);
+        Tab counterHitBackTab = createTab("7: Counter Hit (Back)", false);
+        Tab floatingKnockbackTab = createTab("8: Floating Knockback", false);
+        Tab lyingOnGroundTab = createTab("9: Lying On Ground", false);
 
         TabPane tabPane = new TabPane(defaultTab, counterHitFrontTab, 
             primaryKnockbackTab, backTab, 
@@ -104,23 +94,14 @@ public class BdmUi implements ContextMenuFactory, HBoxFactory  {
     }
 
     private TabPane createSubTabPane() {
-        Tab mainTab = new Tab("Main", main.createVBox());
-        Tab animationTab = new Tab("Animation", animation.createVBox());
-        Tab soundTab = new Tab("Sound", sound.createVBox());
-        Tab effectsTab = new Tab("Effects", effects.createScrollPane());
-        Tab pushbackStunKnockbacTab = new Tab("Pushback/Stun/Knockback", pushback.createVBox());
-        Tab cameraTab = new Tab("Camera", camera.createVBox());
-        Tab miscTab = new Tab("Misc", miscellaneous.createVBox());
-        Tab unknownTab = new Tab("Unknown", unknown.createVBox());
-
-        mainTab.setClosable(false);
-        animationTab.setClosable(false);
-        soundTab.setClosable(false);
-        effectsTab.setClosable(false);
-        pushbackStunKnockbacTab.setClosable(false);
-        cameraTab.setClosable(false);
-        miscTab.setClosable(false);
-        unknownTab.setClosable(false);
+        Tab mainTab = createTab("Main", main.getVBox(), false);
+        Tab animationTab = createTab("Animation", animation.getVBox(), false);
+        Tab soundTab = createTab("Sound", sound.getVBox(), false);
+        Tab effectsTab = createTab("Effects", effects.createScrollPane(), false);
+        Tab pushbackStunKnockbacTab = createTab("Pushback/Stun/Knockback", pushback.getVBox(), false);
+        Tab cameraTab = createTab("Camera", camera.getVBox(), false);
+        Tab miscTab = createTab("Misc", miscellaneous.getVBox(), false);
+        Tab unknownTab = createTab("Unknown", unknown.getVBox(), false);
 
         return new TabPane(mainTab, animationTab,
             soundTab, effectsTab,
@@ -171,7 +152,6 @@ public class BdmUi implements ContextMenuFactory, HBoxFactory  {
     @Override
     public void insert() {
         listView.getItems().add(currentIndex, new Bdm(currentEntry.getEntry()));
-        IO.println(currentIndex);
         for (int i = currentIndex + 1; i < listView.getItems().size(); i++) {
             listView.getItems().get(i).setEntry(listView.getItems().get(i).getEntry() + 1);
         }

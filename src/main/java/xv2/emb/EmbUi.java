@@ -268,7 +268,6 @@ public class EmbUi implements ContextMenuFactory, VBoxFactory, ToolBarFactory, H
         });
     }
 
-    @Override
     public VBox createVBox() {
         HBox hBox = createHBox(0, new Node[] {listView, createStackPane()});
         VBox.setVgrow(hBox, Priority.ALWAYS);

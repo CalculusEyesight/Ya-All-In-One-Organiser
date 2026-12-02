@@ -50,6 +50,8 @@ public class Miscellaneous implements VBoxFactory, HBoxFactory, LabelFactory, Ra
         createHBox(0, Pos.CENTER_LEFT, createLabel("Character Conditon", 180), createGridPane(2, 5, characterConditions, true))
     };
 
+   private VBox vBox = createVBox(30, new Insets(20, 0, 0, 8), hBoxs);
+
     private ComboBox<String> createMovesCategoryCB() {
         ComboBox<String> comboBox = new ComboBox<>(FXCollections.observableArrayList(
             "None",
@@ -160,8 +162,7 @@ public class Miscellaneous implements VBoxFactory, HBoxFactory, LabelFactory, Ra
         characterConditionTG.selectToggle(characterConditionTG.getToggles().get((int) bcm.getCharacterCondition()));
     }
 
-    @Override
-    public VBox createVBox() {
-        return createVBox(30, new Insets(20, 0, 0, 8), hBoxs);
+    public VBox getVBox() {
+        return this.vBox;
     }
 }

@@ -4,8 +4,6 @@ import javafx.scene.Node;
 import javafx.scene.layout.VBox;
 
 public interface VBoxFactory {
-   VBox createVBox();
-
    default VBox createVBox(int spacing, Insets insets, Node node) {
       VBox vBox = new VBox(spacing, node);
       vBox.setPadding(insets);

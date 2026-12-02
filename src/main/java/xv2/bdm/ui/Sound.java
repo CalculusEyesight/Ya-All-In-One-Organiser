@@ -31,6 +31,8 @@ public class Sound implements VBoxFactory, HBoxFactory, LabelFactory, RadioButto
         createHBox(0, Pos.CENTER_LEFT, createLabel("CUE ID", 100), cueIdSP)
     };
 
+    private VBox vBox = createVBox(30, new Insets(20, 0, 0, 8), hBoxs);
+
     private ToggleGroup createAcbTypeTG() {
         ToggleGroup toggleGroup = new ToggleGroup();
         toggleGroup.selectedToggleProperty().addListener((obs, oldToggle, newToggle) -> {
@@ -77,9 +79,8 @@ public class Sound implements VBoxFactory, HBoxFactory, LabelFactory, RadioButto
         acbTypeTG.selectToggle(acbToggleSelection());
         cueIdSP.getValueFactory().setValue((int) bdmSubEntry.getCueId());
     }
-        
-    @Override
-    public VBox createVBox() {
-        return createVBox(30, new Insets(20, 0, 0, 8), hBoxs);
+
+    public VBox getVBox() {
+        return this.vBox;
     }
 }

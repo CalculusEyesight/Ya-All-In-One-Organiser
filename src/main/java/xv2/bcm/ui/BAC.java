@@ -42,6 +42,8 @@ public class BAC implements LabelFactory, HBoxFactory, VBoxFactory, RadioButtonF
         createHBox(0, Pos.CENTER_LEFT, createLabel("Random Flag", 200), createGridPane(2, 3, randomFlags, true))
     };
 
+    VBox vBox = createVBox(30, new Insets(20, 0, 0, 8), hBoxs);
+
     public void setBcmEntry(Bcm bcm) {
         this.bcm = bcm;
         updateItems();
@@ -127,8 +129,7 @@ public class BAC implements LabelFactory, HBoxFactory, VBoxFactory, RadioButtonF
         randomFlagTG.selectToggle(bcm.getBACRandomFlags() == 6 ? randomFlagTG.getToggles().get(5) : randomFlagTG.getToggles().get(bcm.getBACRandomFlags()));
     }
 
-    @Override
-    public VBox createVBox() {
-        return createVBox(30, new Insets(20, 0, 0, 8), hBoxs);
+    public VBox getVBox() {
+        return this.getVBox();
     }
 }

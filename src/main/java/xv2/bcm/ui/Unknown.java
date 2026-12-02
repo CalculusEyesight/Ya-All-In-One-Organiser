@@ -27,6 +27,8 @@ public class Unknown implements HBoxFactory, LabelFactory, VBoxFactory {
         createHBox(0, Pos.CENTER_LEFT, createLabel("Skill Upgrade Value?", 130), i104TF)
     };
 
+    VBox vBox = createVBox(30, new Insets(20, 0, 0, 8), hBoxs);
+
     public void setBcmEntry(Bcm bcm) {
         this.bcm = bcm;
         updateItems();
@@ -95,8 +97,7 @@ public class Unknown implements HBoxFactory, LabelFactory, VBoxFactory {
         i104TF.setText(String.valueOf(bcm.getI104()));
     }
 
-    @Override
-    public VBox createVBox() {
-        return createVBox(30, new Insets(20, 0, 0, 8), hBoxs);
+    public VBox getVBox() {
+        return this.vBox;
     }
 }

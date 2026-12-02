@@ -93,7 +93,6 @@ public class AgdUi implements LabelFactory, VBoxFactory, HBoxFactory, ToolBarFac
         return new ToolBar(insertEntry(), removeEntry());
     }
 
-    @Override
     public VBox createVBox() {
         ScrollPane scrollPane = new ScrollPane(this.vBox);
         

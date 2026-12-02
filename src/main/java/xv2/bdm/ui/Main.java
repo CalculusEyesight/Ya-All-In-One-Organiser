@@ -103,6 +103,8 @@ public class Main implements VBoxFactory, StackPaneFactory, RadioButtonFactory, 
         createHBox(0, Pos.CENTER_LEFT, createLabel("Damage Special 3", 160), damageSpecial3SP)
     };
 
+    private VBox vBox = createVBox(45, new Insets(20, 0, 0, 8), hBoxs);
+
     private VBox createSecondaryTypeGroup(CheckBox[] checkBoxs, int bitMask) {
         VBox vBox = createVBox(2, new Insets(12, 0, 0, 0));
         vBox.getStyleClass().add("titled-address-box");
@@ -204,8 +206,7 @@ public class Main implements VBoxFactory, StackPaneFactory, RadioButtonFactory, 
         } 
     }
 
-    @Override
-    public VBox createVBox() {
-        return createVBox(45, new Insets(20, 0, 0, 8), hBoxs);
+    public VBox getVBox() {
+        return this.vBox;
     }
 }

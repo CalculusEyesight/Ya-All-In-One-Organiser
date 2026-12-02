@@ -323,7 +323,6 @@ public class Inputs implements VBoxFactory, StackPaneFactory, LabelFactory, HBox
         }
     }
 
-    @Override
     public VBox createVBox() {
         VBox vBox = createVBox(100, new Insets(20, 0, 0, 8), hBoxs);
         vBox.getStyleClass().add("inputs-vbox");

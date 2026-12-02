@@ -38,6 +38,8 @@ public class Unknown implements LabelFactory, VBoxFactory, HBoxFactory {
         createHBox(0, Pos.CENTER_LEFT, createLabel("I_92", 60), i92TF)
     };
 
+    VBox vBox = createVBox(32, new Insets(20, 0, 0, 8), hBoxs);
+
     private TextField createI02TF() throws NumberFormatException {
         TextField textField = new TextField();
         textField.textProperty().addListener((obs, oldText, newText) -> {
@@ -151,11 +153,6 @@ public class Unknown implements LabelFactory, VBoxFactory, HBoxFactory {
         updateItems();
     }
 
-    @Override
-    public VBox createVBox() {
-        return createVBox(32, new Insets(20, 0, 0, 8), hBoxs);
-    }
-
     private void updateItems() {
         i02TF.setText(String.valueOf(bdmSubEntry.getI02()));
         i06TF.setText(String.valueOf(bdmSubEntry.getI06()));
@@ -169,5 +166,9 @@ public class Unknown implements LabelFactory, VBoxFactory, HBoxFactory {
         i88TF.setText(String.valueOf(bdmSubEntry.getI88()));
         i90TF.setText(String.valueOf(bdmSubEntry.getI90()));
         i92TF.setText(String.valueOf(bdmSubEntry.getI92()));
+    }
+
+    public VBox getVBox() {
+        return this.vBox;
     }
 }

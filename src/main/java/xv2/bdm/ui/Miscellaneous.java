@@ -84,6 +84,8 @@ public class Miscellaneous implements HBoxFactory, LabelFactory, VBoxFactory, St
         createHBox(0, Pos.CENTER_LEFT, createLabel("Z Vanish Enable Time", 200), zVanishEnableTimeSP)
     };
 
+    private VBox vBox = createVBox(35, new Insets(20, 0, 0, 8), hBoxs);
+
     private Spinner<Integer> createStaminaBrokenOverrideBdmIdSP() {
         Spinner<Integer> spinner = new Spinner<>(Short.MIN_VALUE, Short.MAX_VALUE, 0);
         spinner.setEditable(true);
@@ -169,11 +171,6 @@ public class Miscellaneous implements HBoxFactory, LabelFactory, VBoxFactory, St
         return spinner;
     }
 
-    @Override
-    public VBox createVBox() {
-        return createVBox(35, new Insets(20, 0, 0, 8), hBoxs);
-    }
-
     public void setBdmEntry(BdmSubEntry bdmSubEntry) {
         this.bdmSubEntry = bdmSubEntry;
         updateItems();
@@ -183,7 +180,6 @@ public class Miscellaneous implements HBoxFactory, LabelFactory, VBoxFactory, St
         staminaBrokenOverrideBdmIdSP.getValueFactory().setValue((int) bdmSubEntry.getStaminaBrokenOverrideBdmId());
         zVanishEnableTimeSP.getValueFactory().setValue(bdmSubEntry.getZVanishEnableTime());
         transformationTypeSP.getValueFactory().setValue(bdmSubEntry.getTransformationType());
-        IO.println(bdmSubEntry.getStumbleType());
 
         for (int i = 0; i < ailmentGroup1.length; i++) {
             ailmentGroup1[i].setSelected((bdmSubEntry.getAilmentType() & (1 << i)) != 0);
@@ -208,5 +204,9 @@ public class Miscellaneous implements HBoxFactory, LabelFactory, VBoxFactory, St
         for (int i = 0; i < stumbleGroup4.length; i++) {
             stumbleGroup4[i].setSelected((bdmSubEntry.getStumbleType() & (4096 << i)) != 0);
         } 
+    }
+
+    public VBox getVBox() {
+        return this.vBox;
     }
 }

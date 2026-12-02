@@ -11,12 +11,12 @@ import javafx.scene.control.TextInputDialog;
 import javafx.scene.control.TreeItem;
 import javafx.scene.control.TreeView;
 import javafx.scene.input.KeyCode;
-import javafx.scene.layout.VBox;
 import uicomponents.boxes.HBoxFactory;
 import uicomponents.boxes.VBoxFactory;
 import uicomponents.labels.LabelFactory;
 import uicomponents.menus.ContextMenuFactory;
 import uicomponents.panes.SplitPaneFactory;
+import uicomponents.panes.TabPaneFactory;
 import uicomponents.views.TreeViewFactory;
 import xv2.bcm.ui.Activator;
 import xv2.bcm.ui.BAC;
@@ -24,7 +24,7 @@ import xv2.bcm.ui.Inputs;
 import xv2.bcm.ui.Miscellaneous;
 import xv2.bcm.ui.Unknown;
 
-public class BcmUi implements SplitPaneFactory, ContextMenuFactory, VBoxFactory, HBoxFactory, LabelFactory, TreeViewFactory {
+public class BcmUi implements SplitPaneFactory, ContextMenuFactory, VBoxFactory, HBoxFactory, LabelFactory, TreeViewFactory, TabPaneFactory {
     private TreeItem<Bcm> currentEntry;
     private Bcm container;
     private Inputs inputs = new Inputs();
@@ -60,17 +60,11 @@ public class BcmUi implements SplitPaneFactory, ContextMenuFactory, VBoxFactory,
     }
 
     private TabPane createTabPane() {
-        Tab inputsTab = new Tab("Inputs", inputs.createVBox());
-        Tab activatorTab = new Tab("Activator", activator.createScrollPane());
-        Tab bacTab = new Tab("BAC", bac.createVBox());
-        Tab miscTab = new Tab("Misc", miscellaneous.createVBox());
-        Tab unknownTab = new Tab("Unknown", unknown.createVBox());
-
-        inputsTab.setClosable(false);
-        activatorTab.setClosable(false);
-        bacTab.setClosable(false);
-        miscTab.setClosable(false);
-        unknownTab.setClosable(false);
+        Tab inputsTab = createTab("Inputs", inputs.createVBox(), false);
+        Tab activatorTab = createTab("Activator", activator.createScrollPane(), false);
+        Tab bacTab = createTab("BAC", bac.getVBox(), false);
+        Tab miscTab = createTab("Misc", miscellaneous.getVBox(), false);
+        Tab unknownTab = createTab("Unknown", unknown.getVBox(), false);
 
         return new TabPane(inputsTab, activatorTab, bacTab, miscTab, unknownTab);
     }
@@ -191,11 +185,6 @@ public class BcmUi implements SplitPaneFactory, ContextMenuFactory, VBoxFactory,
 
         AtomicInteger index = new AtomicInteger(0);
         renameTreeItems(treeView.getRoot(), index);
-    }
-
-    @Override
-    public VBox createVBox() {
-        return new VBox();
     }
 
     public void renameTreeItems(TreeItem<Bcm> item, AtomicInteger index) {

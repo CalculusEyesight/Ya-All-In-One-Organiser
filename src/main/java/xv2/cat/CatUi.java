@@ -40,7 +40,7 @@ public class CatUi implements ContextMenuFactory, LabelFactory, VBoxFactory, HBo
         createHBox(0, Pos.CENTER_LEFT, createLabel("I22", 120), this.i22TF)
     };
 
-    private VBox vBox = createVBox();
+    private VBox vBox = createVBox(50, new Insets(20, 0, 0, 0), this.hBoxs);
 
     public HBox createHBox() {
         this.vBox.setDisable(true);
@@ -209,10 +209,5 @@ public class CatUi implements ContextMenuFactory, LabelFactory, VBoxFactory, HBo
         i20TF.setText(String.valueOf(currentEntry.getI20()));
         transformationEntryTF.setText(String.valueOf(currentEntry.getTranformationEntry()));
         i22TF.setText(String.valueOf(currentEntry.getI22()));
-    }
-
-    @Override
-    public VBox createVBox() {
-        return createVBox(50, new Insets(20, 0, 0, 0), this.hBoxs);
     }
 }

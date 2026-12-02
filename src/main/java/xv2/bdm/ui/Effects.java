@@ -75,6 +75,8 @@ public class Effects implements RadioButtonFactory, HBoxFactory, VBoxFactory, La
         createHBox(0, Pos.CENTER_LEFT, createLabel("Effect 3 EEPK Type", 160), createGridPane(3, 3, effectEepk3, true))
     };
 
+    private VBox vBox = createVBox(35, new Insets(20, 0, 20, 8), hBoxs);
+
     private ToggleGroup createEffect1EepkTypeTG() {
         ToggleGroup toggleGroup = new ToggleGroup();
         toggleGroup.selectedToggleProperty().addListener((obs, oldToggle, newToggle) -> {
@@ -240,13 +242,8 @@ public class Effects implements RadioButtonFactory, HBoxFactory, VBoxFactory, La
         };
     }
 
-    @Override
-    public VBox createVBox() {
-        return createVBox(35, new Insets(20, 0, 20, 8), hBoxs);
-    }
-
     public ScrollPane createScrollPane() {
-        return new ScrollPane(createVBox());
+        return new ScrollPane(this.vBox);
     }
 
     public void setBdmEntry(BdmSubEntry bdmSubEntry) {
@@ -264,5 +261,9 @@ public class Effects implements RadioButtonFactory, HBoxFactory, VBoxFactory, La
         effect1EepkTypeTG.selectToggle(effect1EepkTypeToggleSelection());
         effect2EepkTypeTG.selectToggle(effect2EepkTypeToggleSelection());
         effect3EepkTypeTG.selectToggle(effect3EepkTypeToggleSelection());
+    }
+
+    public VBox getVBox() {
+        return this.vBox;
     }
 }

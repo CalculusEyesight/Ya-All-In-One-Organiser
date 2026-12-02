@@ -27,6 +27,8 @@ public class Camera implements VBoxFactory, HBoxFactory, LabelFactory {
         createHBox(0, Pos.CENTER_LEFT, createLabel("Victim BPE ID", 130), victimBpeIdSP),
     };
 
+    private VBox vBox = createVBox(25, new Insets(20, 0, 0, 8), hBoxs);
+
     private Spinner<Integer> createCameraShakeTypeSP() {
         Spinner<Integer> spinner = new Spinner<>(Short.MIN_VALUE, Short.MAX_VALUE, 0);
         spinner.setEditable(true);
@@ -95,8 +97,7 @@ public class Camera implements VBoxFactory, HBoxFactory, LabelFactory {
         victimBpeIdSP.getValueFactory().setValue((int) bdmSubEntry.getVictimBpeId());
     }
 
-    @Override
-    public VBox createVBox() {
-        return createVBox(25, new Insets(20, 0, 0, 8), hBoxs);
+    public VBox getVBox() {
+        return this.vBox;
     }
 }

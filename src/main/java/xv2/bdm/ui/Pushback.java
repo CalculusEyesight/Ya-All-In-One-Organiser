@@ -41,6 +41,8 @@ public class Pushback implements VBoxFactory, HBoxFactory, LabelFactory {
         createHBox(0, Pos.CENTER_LEFT, createLabel("Victim Invincibility Time", 230), victimInvincibilityTimeSP)
     };
 
+    private VBox vBox = createVBox(27, new Insets(20, 0, 0, 8), hBoxs);
+
     private Spinner<Double> createPushbackStrengthSP() {
         Spinner<Double> spinner = new Spinner<>(-Float.MAX_VALUE, Float.MAX_VALUE, 0);
         spinner.setEditable(true);
@@ -171,11 +173,6 @@ public class Pushback implements VBoxFactory, HBoxFactory, LabelFactory {
         return spinner;
     }
 
-    @Override
-    public VBox createVBox() {
-        return createVBox(27, new Insets(20, 0, 0, 8), hBoxs);
-    }
-
     public void setBdmEntry(BdmSubEntry bdmSubEntry) {
         this.bdmSubEntry = bdmSubEntry;
         updateItems();
@@ -195,5 +192,9 @@ public class Pushback implements VBoxFactory, HBoxFactory, LabelFactory {
         knockbackDragYSP.getValueFactory().setValue((double) bdmSubEntry.getKnockbackDragY());
         knockbackGravityTimeSP.getValueFactory().setValue(bdmSubEntry.getKnockbackGravityTime());
         victimInvincibilityTimeSP.getValueFactory().setValue((int) bdmSubEntry.getVictimInvincibilityTime());
+    }
+
+    public VBox getVBox() {
+        return this.vBox;
     }
 }
