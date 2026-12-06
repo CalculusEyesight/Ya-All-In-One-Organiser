@@ -700,21 +700,21 @@ public class Ean extends Esk {
                                                 keyframe.x = intBuffer.getFloat();
 
                                                 channel.position(matrixOffset + l * 16 + 4);
-                                                shortBuffer.clear();
-                                                channel.read(shortBuffer);
-                                                shortBuffer.flip();
+                                                intBuffer.clear();
+                                                channel.read(intBuffer);
+                                                intBuffer.flip();
                                                 keyframe.y = intBuffer.getFloat();
 
                                                 channel.position(matrixOffset + l * 16 + 8);
-                                                shortBuffer.clear();
-                                                channel.read(shortBuffer);
-                                                shortBuffer.flip();
+                                                intBuffer.clear();
+                                                channel.read(intBuffer);
+                                                intBuffer.flip();
                                                 keyframe.z = intBuffer.getFloat();
 
                                                 channel.position(matrixOffset + l * 16 + 12);
-                                                shortBuffer.clear();
-                                                channel.read(shortBuffer);
-                                                shortBuffer.flip();
+                                                intBuffer.clear();
+                                                channel.read(intBuffer);
+                                                intBuffer.flip();
                                                 keyframe.w = intBuffer.getFloat();
                                             }
                                         }
