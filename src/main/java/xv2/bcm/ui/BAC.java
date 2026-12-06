@@ -130,6 +130,6 @@ public class BAC implements LabelFactory, HBoxFactory, VBoxFactory, RadioButtonF
     }
 
     public VBox getVBox() {
-        return this.getVBox();
+        return this.vBox;
     }
 }
